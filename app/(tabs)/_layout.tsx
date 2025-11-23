@@ -1,33 +1,51 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { House, ChartLine, Clock, MagicWand } from 'phosphor-react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: '#8E8E93',
+        headerShown: true,
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+        },
       }}>
+
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Басты бет',
+          tabBarIcon: ({ color, size }) => <House size={size} color={color} />,
+          headerTitle: 'Температура Күнделігі',
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="graphs"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Графиктер',
+          tabBarIcon: ({ color, size }) => <ChartLine size={size} color={color} />,
+          headerTitle: 'Температура Графиктері',
+        }}
+      />
+
+      <Tabs.Screen
+        name="history"
+        options={{
+          title: 'Тарих',
+          tabBarIcon: ({ color, size }) => <Clock size={size} color={color} />,
+          headerTitle: 'Өлшеулер Тарихы',
+        }}
+      />
+
+      <Tabs.Screen
+        name="forecast"
+        options={{
+          title: 'Болжам',
+          tabBarIcon: ({ color, size }) => <MagicWand size={size} color={color} />,
+          headerTitle: 'Температура Болжамы',
         }}
       />
     </Tabs>
